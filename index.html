@@ -63,5 +63,55 @@ section{padding:86px 20px}.wrap{max-width:940px;margin:auto}.section-head{text-a
 document.getElementById('openInvite').addEventListener('click',()=>{const opening=document.getElementById('opening');opening.classList.add('opened');document.getElementById('envelope').classList.add('opened');setTimeout(()=>opening.remove(),1100);});
 const petalLayer=document.getElementById('petal-layer');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal '+(i%3===0?'gold':'rose');p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(13+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*26)+'s';p.style.setProperty('--drift',((Math.random()*150)-75)+'px');p.style.width=(7+Math.random()*6)+'px';p.style.height=(10+Math.random()*8)+'px';petalLayer.appendChild(p);}}
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('status');s.style.display='block';s.textContent='Thank you for your RSVP! This is a preview: your response has not been sent or saved yet.';});
+// Paste the deployed Google Apps Script Web App URL (ending in /exec) here.
+const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwjR0UCCCJpnjRgPMe5LL9Ak20n0DhqvzafiT4BFv5cIDUAZv5X3TJxtiIJ8kdGiIIs/exec';
+
+document.getElementById('rsvpForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const status = document.getElementById('status');
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  if (!form.reportValidity()) return;
+
+  if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.includes('PASTE_YOUR_')) {
+    status.style.display = 'block';
+    status.textContent = 'The RSVP form is not connected yet. Please try again later.';
+    return;
+  }
+
+  const formData = new FormData(form);
+  const payload = {
+    guest: String(formData.get('guest') || '').trim(),
+    attendance: String(formData.get('attendance') || ''),
+    count: String(formData.get('count') || ''),
+    sangeet: String(formData.get('sangeet') || ''),
+    arrival: String(formData.get('arrival') || '').trim()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting…';
+  status.style.display = 'block';
+  status.textContent = 'Sending your RSVP…';
+
+  try {
+    // Apps Script accepts this simple request without a preflight OPTIONS request.
+    // no-cors means the browser cannot read Google's response, but the request is sent.
+    await fetch(RSVP_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    status.textContent = 'Thank you! Your RSVP has been submitted. We’ll be in touch with accommodation details.';
+    form.reset();
+  } catch (error) {
+    status.textContent = 'We could not send your RSVP. Please check your internet connection and try again.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Send RSVP';
+  }
+});
 </script></body></html>
