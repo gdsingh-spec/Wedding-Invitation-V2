@@ -29,6 +29,102 @@ section{padding:86px 20px}.wrap{max-width:940px;margin:auto}.section-head{text-a
 /* A soft, unobtrusive shower of rose and marigold petals */
 #petal-layer{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;contain:strict}.petal{position:absolute;top:-35px;width:10px;height:15px;border-radius:80% 10% 75% 15%;opacity:.62;transform:rotate(25deg);animation:petal-fall linear infinite;filter:drop-shadow(0 1px 1px rgba(85,40,25,.12))}.petal.rose{background:linear-gradient(135deg,#d98b87,#a93645)}.petal.gold{background:linear-gradient(135deg,#e7bd65,#c47b2d)}@keyframes petal-fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:.62}50%{transform:translate3d(var(--drift),55vh,0) rotate(230deg)}92%{opacity:.55}100%{transform:translate3d(calc(var(--drift)*-.6),110vh,0) rotate(500deg);opacity:0}}@media(prefers-reduced-motion:reduce){.petal{display:none;animation:none}}
 
+
+
+/* Responsive layout: phones, tablets, laptops and large displays */
+:root{--content-width:clamp(320px,88vw,1320px)}
+html{font-size:clamp(15px,0.35vw + 13px,19px)}
+body{overflow-x:hidden;font-size:clamp(17px,1vw + 12px,21px)}
+img{max-width:100%;height:auto}
+.wrap{width:min(var(--content-width),100%);max-width:1320px;margin-inline:auto}
+section{padding:clamp(48px,6vw,112px) clamp(14px,4vw,56px)}
+.nav{width:min(94vw,1500px);max-width:1500px;padding-inline:clamp(12px,2.4vw,36px)}
+.brand{font-size:clamp(22px,2vw,34px)}
+.navlinks{gap:clamp(12px,1.8vw,28px);font-size:clamp(10px,.72vw,13px)}
+.hero{width:100%;max-width:1800px;min-height:clamp(560px,calc(100svh - 60px),1100px);padding:clamp(24px,5vw,84px)}
+.hero-art{object-fit:cover;object-position:center center}
+.hero-copy{width:clamp(300px,34vw,560px);max-width:48%;padding:clamp(24px,3.2vw,58px)}
+.hero h1{font-size:clamp(58px,7vw,124px)}
+.hero-date{font-size:clamp(14px,1.3vw,21px)}
+.intro .bodycopy{font-size:clamp(19px,1.55vw,27px)}
+.intro .family-details{width:min(100%,980px);grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.family-card{min-width:0;overflow-wrap:anywhere}
+.event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.day-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
+.event{min-width:0;padding:clamp(18px,2vw,30px)}
+.event.kasi{gap:clamp(8px,1.5vw,20px)}
+.event.kasi img{width:clamp(58px,8vw,110px);height:auto;max-height:125px}
+.event-illustration{width:min(220px,55%);max-height:clamp(150px,18vw,280px)}
+.venue-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:clamp(300px,34vw,520px)}
+.venue-art{min-height:clamp(260px,34vw,520px);background-size:cover;background-position:center}
+.venue-info{padding:clamp(22px,4vw,60px)}
+.rsvp-box{width:min(100%,1000px);margin-inline:auto;padding:clamp(22px,3vw,46px)}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.field{min-width:0}.field input,.field select{width:100%;min-width:0;font-size:16px}
+.footer{padding:clamp(36px,5vw,70px) 18px}
+@media (max-width:900px){
+ .nav{gap:12px}.brand{white-space:normal;line-height:1.05;max-width:55vw}
+ .navlinks{gap:12px;letter-spacing:.04em}
+ .hero{min-height:clamp(520px,78svh,760px);padding:28px 4%}
+ .hero-copy{max-width:48%;width:44%;padding:24px 18px}
+ .hero h1{font-size:clamp(52px,8vw,82px)}
+ .event-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ html{scroll-padding-top:62px}
+ .topbar{position:sticky}
+ .nav{padding:10px 14px;min-height:56px}
+ .brand{font-size:25px;max-width:calc(100% - 76px)}
+ .menu{display:block;flex:0 0 auto;font:500 11px 'Poppins',sans-serif;min-height:38px}
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--ivory);padding:16px 22px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(50,25,20,.08);flex-direction:column;align-items:stretch;gap:0}
+ .navlinks.open{display:flex}.navlinks a{padding:12px 0;border-bottom:1px solid rgba(181,138,74,.18);font-size:11px}
+ .hero{display:grid;grid-template-columns:1fr;align-content:center;justify-items:center;gap:0;min-height:calc(100svh - 56px);padding:16px 12px 28px;overflow:hidden}
+ .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.72}
+ .hero-copy{width:min(92%,460px);max-width:none;margin:0;padding:clamp(22px,6vw,34px) 16px;background:rgba(251,244,232,.91)}
+ .hero h1{font-size:clamp(58px,15vw,86px);margin:14px 0}
+ .hero-date{font-size:clamp(14px,4vw,18px)}
+ .intro .family-details{grid-template-columns:1fr;max-width:480px;gap:12px}
+ .day-columns{grid-template-columns:1fr;gap:24px}
+ .event-grid{grid-template-columns:1fr}
+ .event.feature{grid-column:auto}
+ .event.kasi{justify-content:center}
+ .venue-card{grid-template-columns:1fr}
+ .venue-art{min-height:clamp(210px,58vw,340px)}
+ .venue-info{padding:24px 20px}
+ .maplink,.submit{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+ .formgrid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .rsvp-box{padding:22px 16px}
+ section{padding:54px 15px}
+ .section-head{margin-bottom:28px}
+ .section-head h2{font-size:clamp(38px,11vw,56px)}
+ .date-label{padding:9px 18px;font-size:10px}
+}
+@media (max-width:380px){
+ .brand{font-size:22px}
+ .hero-copy{width:96%;padding:20px 12px}
+ .hero h1{font-size:56px}
+ .eyebrow{letter-spacing:.16em;font-size:9px}
+ .event{padding:18px 13px}
+ .event.kasi{gap:7px}.event.kasi img{width:58px}
+ .venue-info{padding:22px 16px}
+}
+@media (min-width:1500px){
+ .wrap{max-width:1320px}
+ .hero{max-width:1920px}
+ .hero-copy{margin-right:2vw}
+ .section-head h2{font-size:clamp(62px,4.2vw,82px)}
+ .intro .bodycopy{max-width:900px}
+}
+@media (min-width:2200px){
+ html{font-size:20px}
+ .wrap{max-width:1500px}
+ .hero{max-width:2400px;min-height: min(82vh,1400px)}
+ .hero-copy{width:clamp(500px,28vw,700px)}
+ .hero h1{font-size:clamp(120px,6vw,160px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style></head>
 <body>
 <div id="petal-layer" aria-hidden="true"></div>
@@ -63,55 +159,6 @@ section{padding:86px 20px}.wrap{max-width:940px;margin:auto}.section-head{text-a
 document.getElementById('openInvite').addEventListener('click',()=>{const opening=document.getElementById('opening');opening.classList.add('opened');document.getElementById('envelope').classList.add('opened');setTimeout(()=>opening.remove(),1100);});
 const petalLayer=document.getElementById('petal-layer');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal '+(i%3===0?'gold':'rose');p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(13+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*26)+'s';p.style.setProperty('--drift',((Math.random()*150)-75)+'px');p.style.width=(7+Math.random()*6)+'px';p.style.height=(10+Math.random()*8)+'px';petalLayer.appendChild(p);}}
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-// Paste the deployed Google Apps Script Web App URL (ending in /exec) here.
-const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwjR0UCCCJpnjRgPMe5LL9Ak20n0DhqvzafiT4BFv5cIDUAZv5X3TJxtiIJ8kdGiIIs/exec';
-
-document.getElementById('rsvpForm').addEventListener('submit', async e => {
-  e.preventDefault();
-
-  const form = e.currentTarget;
-  const status = document.getElementById('status');
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  if (!form.reportValidity()) return;
-
-  if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.includes('PASTE_YOUR_')) {
-    status.style.display = 'block';
-    status.textContent = 'The RSVP form is not connected yet. Please try again later.';
-    return;
-  }
-
-  const formData = new FormData(form);
-  const payload = {
-    guest: String(formData.get('guest') || '').trim(),
-    attendance: String(formData.get('attendance') || ''),
-    count: String(formData.get('count') || ''),
-    sangeet: String(formData.get('sangeet') || ''),
-    arrival: String(formData.get('arrival') || '').trim()
-  };
-
-  submitButton.disabled = true;
-  submitButton.textContent = 'Submitting…';
-  status.style.display = 'block';
-  status.textContent = 'Sending your RSVP…';
-
-  try {
-    // Apps Script accepts this simple request without a preflight OPTIONS request.
-    // no-cors means the browser cannot read Google's response, but the request is sent.
-    await fetch(RSVP_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-
-    status.textContent = 'Thank you! Your RSVP has been submitted. We’ll be in touch with accommodation details.';
-    form.reset();
-  } catch (error) {
-    status.textContent = 'We could not send your RSVP. Please check your internet connection and try again.';
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = 'Send RSVP';
-  }
-});
+const RSVP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwjR0UCCCJpnjRgPMe5LL9Ak20n0DhqvzafiT4BFv5cIDUAZv5X3TJxtiIJ8kdGiIIs/exec';
+document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const s=document.getElementById('status');const button=form.querySelector('.submit');if(!form.reportValidity())return;const payload=Object.fromEntries(new FormData(form).entries());button.disabled=true;button.textContent='Sending…';s.style.display='block';s.textContent='Sending your RSVP…';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});s.textContent='Thank you! Your RSVP has been submitted. If you do not hear from us, please contact the couple to confirm.';form.reset();}catch(err){s.textContent='Sorry, we could not send your RSVP. Please try again or contact the couple directly.';}finally{button.disabled=false;button.textContent='Send RSVP';}});
 </script></body></html>
