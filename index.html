@@ -153,6 +153,44 @@ body{background:var(--art-paper)}
  .venue-art:after{background:linear-gradient(0deg,var(--art-paper) 0%,transparent 30%)}
 }
 
+
+/* ===== Artwork blending, sizing and uncropped hero ===== */
+.hero,.hero-art{--hero-paper:#fde4b2}
+.hero{--hero-paper:#fde4b2;background:var(--hero-paper);display:block;position:relative;overflow:hidden;padding:0;margin:0 auto;min-height:0;width:100%;max-width:none;container-type:inline-size}
+.hero:after{display:none}
+.hero .hero-art{position:relative;inset:auto;display:block;width:min(100%,calc((100svh - 60px)*1.776));min-width:min(100%,900px);height:auto;aspect-ratio:1536/865;margin:0 auto;object-fit:contain;opacity:1;mix-blend-mode:normal;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+/* wide screens: text sits in the artwork's empty right side */
+@media (min-width:901px){
+ .hero{--art-w:max(900px,min(100cqw,calc((100svh - 60px)*1.776)))}
+ .hero .hero-copy{position:absolute;top:50%;right:calc((100% - min(100%,max(900px,(100svh - 60px)*1.776)))/2 + 7%);transform:translateY(-50%);width:36%;max-width:520px;margin:0;padding:1.5cqw;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hero .hero-copy h1{font-size:clamp(48px,min(6cqw,11svh),112px);margin:.12em 0}
+}
+/* phones and tablets: whole picture first, names underneath */
+@media (max-width:900px){
+ .hero .hero-art{width:100%;min-width:0;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+ .hero .hero-copy{width:100%;max-width:520px;margin:0 auto;padding:10px 20px 44px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hero .hero-copy h1{font-size:clamp(52px,15vw,92px);margin:10px 0}
+}
+/* section fades so the hero flows into the invitation */
+.intro{background:linear-gradient(#fde4b2,#f8ecd6 220px)}
+.rule:after{background:#f9ebd1}
+
+/* event artwork: card colour matches the painted paper, frames fade away */
+.event.feature.sangeet,.event.feature.muhurtham,.event.kasi{background:#fde7bd;border:1px solid var(--line);overflow:hidden}
+.event.feature.sangeet,.event.feature.muhurtham{padding:0 0 26px}
+.event:is(.sangeet,.muhurtham) .event-illustration{width:100%;max-width:520px;max-height:none;margin:0 auto 6px;object-fit:cover;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.sangeet .event-illustration{aspect-ratio:1152/850;object-position:50% 63%}
+.muhurtham .event-illustration{aspect-ratio:1152/1000;object-position:50% 55%}
+.events .event-grid .sangeet{grid-column:1/-1;width:100%;max-width:580px;justify-self:center}
+.event.kasi{display:flex;flex-direction:column;align-items:center;background:#fde8bf;gap:10px}
+.event.kasi img{width:auto;height:clamp(180px,24vw,230px);max-height:none;aspect-ratio:166/225;object-fit:cover;object-position:left;
+ -webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 135%);mask-image:radial-gradient(closest-side,#000 80%,transparent 135%)}
+
+/* venue: keep the couple in view */
+.venue .venue-art{background-color:#fde4b2;background-blend-mode:normal;background-size:cover;background-position:8% center;aspect-ratio:1/1;min-height:0}
 </style></head>
 <body>
 <div id="petal-layer" aria-hidden="true"></div>
