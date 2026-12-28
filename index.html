@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#641b2b"><meta name="description" content="The wedding celebration of Praneetha and Gagan, 21–22 February 2027, Visakhapatnam.">
-<title>Praneetha Sannidhanam &nbsp; & &nbsp; Gagan Deep Singh — Wedding Celebration</title>
+<title>Praneetha Sannidhanam & Gagan Deep Singh — Wedding Celebration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -225,6 +225,26 @@ body{background:var(--art-paper)}
 document.getElementById('openInvite').addEventListener('click',()=>{const opening=document.getElementById('opening');opening.classList.add('opened');document.getElementById('envelope').classList.add('opened');setTimeout(()=>opening.remove(),1100);});
 const petalLayer=document.getElementById('petal-layer');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal '+(i%3===0?'gold':'rose');p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(13+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*26)+'s';p.style.setProperty('--drift',((Math.random()*150)-75)+'px');p.style.width=(7+Math.random()*6)+'px';p.style.height=(10+Math.random()*8)+'px';petalLayer.appendChild(p);}}
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-const RSVP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwjR0UCCCJpnjRgPMe5LL9Ak20n0DhqvzafiT4BFv5cIDUAZv5X3TJxtiIJ8kdGiIIs/exec';
-document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const s=document.getElementById('status');const button=form.querySelector('.submit');if(!form.reportValidity())return;const payload=Object.fromEntries(new FormData(form).entries());button.disabled=true;button.textContent='Sending…';s.style.display='block';s.textContent='Sending your RSVP…';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});s.textContent='Thank you! Your RSVP has been submitted. If you do not hear from us, please contact the couple to confirm.';form.reset();}catch(err){s.textContent='Sorry, we could not send your RSVP. Please try again or contact the couple directly.';}finally{button.disabled=false;button.textContent='Send RSVP';}});
+const RSVP_EMAIL='g.d.singh.x9@gmail.com';
+document.getElementById('rsvpForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,s=document.getElementById('status'),button=form.querySelector('.submit');
+  if(!form.reportValidity())return;
+  const d=Object.fromEntries(new FormData(form).entries());
+  const details={'Guest name':d.guest,'Coming to the wedding':d.attendance==='yes'?'Yes':'No','Number of people':d.count,'Sangeet':d.sangeet,'Expected arrival':d.arrival||'Not given'};
+  const subject='Wedding RSVP from '+d.guest;
+  button.disabled=true;button.textContent='Sending…';s.style.display='block';s.textContent='Sending your RSVP…';
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/'+RSVP_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subject,_template:'table',...details})});
+    const out=await res.json();
+    if(!res.ok||String(out.success)!=='true')throw new Error(out.message);
+    s.textContent='Thank you! Your RSVP has been sent.';form.reset();
+  }catch(err){
+    const body=Object.entries(details).map(([k,v])=>k+': '+v).join('\n');
+    const a=document.createElement('a');
+    a.href='mailto:'+RSVP_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    a.textContent='Tap here to email it from your phone or computer';a.style.textDecoration='underline';
+    s.textContent='Sorry, your RSVP was not sent. ';s.append(a,', then press Send.');
+  }finally{button.disabled=false;button.textContent='Send RSVP';}
+});
 </script></body></html>
